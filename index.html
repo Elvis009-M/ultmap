@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UlMaP — Ultimate Mathematical Platform | Made by Kreave</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.0/math.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"><img src="simeqn.png" style="width: 100px; height: 70px; border-radius: 45%; object-fit: cover; object-position: center;"></div>
+    <div class="logo-text">UltMaP <span> by EMAKK</span> </div>
+  </a>
+  <div class="header-right">
+    <div class="no-print social-links" id="socialLinks">
+      <a href="https://emakk.vercel.app" class="social-link" title="Website"> Official Website</a>
+      <a href="https://github.com/Elvis009-M" class="social-link" title="GitHub">GitHub</a>
+      <a href="https://wa.me/233205712404" class="social-link" title="Whatsapp">Whatsapp</a>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <div class="hero-eyebrow">✦ Precision Mathematics</div>
+  <h1>Ultimate <em>Mathematical</em> Platform</h1>
+  <p class="hero-sub">Solve equations, perform symbolic algebra, calculus, and matrix operations with professional-grade accuracy. Export results as branded PDFs.</p>
+  <div class="hero-chips">
+    <div class="chip">Gaussian Elimination</div>
+    <div class="chip">Symbolic Algebra</div>
+    <div class="chip">Calculus Tools</div>
+    <div class="chip">Matrix Operations</div>
+    <div class="chip">PDF Export</div>
+    <div class="chip">KaTeX Rendering</div>
+  </div>
+</div>
+
+<!-- ════════════ MODULE NAV ════════════ -->
+<nav class="module-nav" id="moduleNav">
+  <button class="tab-btn active" onclick="switchModule('equations',this)"><span class="tab-icon">⟨x⟩</span> Equations</button>
+  <button class="tab-btn" onclick="switchModule('algebra',this)"><span class="tab-icon">∫</span> Algebra</button>
+  <button class="tab-btn" onclick="switchModule('calculus',this)"><span class="tab-icon">∂</span> Calculus</button>
+  <button class="tab-btn" onclick="switchModule('matrix',this)"><span class="tab-icon">⊞</span> Matrix</button>
+  <button class="tab-btn" onclick="switchModule('numeric',this)"><span class="tab-icon">#</span> Numeric</button>
+  <button class="tab-btn" onclick="switchModule('history',this)"><span class="tab-icon">⏱</span> History</button>
+</nav>
+
+<!-- ════════════ MAIN CONTENT ════════════ -->
+<main class="main-content">
+
+  <!-- ══ MODULE: EQUATIONS ══ -->
+  <section class="module active" id="mod-equations">
+    <div class="module-header">
+      <h2 class="module-title">Simultaneous <span>Equation Solver</span></h2>
+      <p class="module-desc">Solve any system of linear equations using precise Gaussian elimination with back-substitution. Add as many equations and unknowns as needed.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">System Configuration</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Number of Equations / Unknowns</label>
+          <select id="eqSize" onchange="buildEquationSystem()">
+            <option value="2">2 equations, 2 unknowns</option>
+            <option value="3" selected>3 equations, 3 unknowns</option>
+            <option value="4">4 equations, 4 unknowns</option>
+            <option value="5">5 equations, 5 unknowns</option>
+            <option value="6">6 equations, 6 unknowns</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Variable Names (comma-separated)</label>
+          <input type="text" id="eqVarNames" value="x, y, z" placeholder="x, y, z">
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:-4px;margin-bottom:16px;">
+        Enter each equation in the form: <code style="color:var(--gold)">a₁x + a₂y + ... = c</code> &nbsp;|&nbsp; Example: <code style="color:var(--teal)">2x + 3y - z = 7</code>
+      </p>
+      <div id="equationInputs"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="solveEquations()">⟹ Solve System</button>
+        <button class="btn btn-ghost" onclick="buildEquationSystem()">↺ Reset</button>
+        <button class="btn btn-ghost btn-sm" onclick="fillExampleEq()">Load Example</button>
+      </div>
+    </div>
+
+    <div class="result-box" id="eq-result">
+      <div class="result-label">Solution</div>
+      <div class="result-value" id="eq-result-val"></div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE: ALGEBRA ══ -->
+  <section class="module" id="mod-algebra">
+    <div class="module-header">
+      <h2 class="module-title">Symbolic <span>Algebra</span></h2>
+      <p class="module-desc">Simplify, expand, and factor algebraic expressions. Supports polynomials, trigonometric, exponential, and logarithmic expressions.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Simplify Expression</div>
+        <div class="field"><label>Expression</label><input type="text" id="alg-simplify-expr" placeholder="e.g. (x^2 - 4) / (x - 2)"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="algebraOp('simplify')">Simplify</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillAlgExample('simplify')">Example</button>
+        </div>
+        <div class="result-box" id="alg-simplify-result">
+          <div class="result-label">Simplified</div>
+          <div class="result-value" id="alg-simplify-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Expand Expression</div>
+        <div class="field"><label>Expression</label><input type="text" id="alg-expand-expr" placeholder="e.g. (x + 3)^4"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="algebraOp('expand')">Expand</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillAlgExample('expand')">Example</button>
+        </div>
+        <div class="result-box" id="alg-expand-result">
+          <div class="result-label">Expanded</div>
+          <div class="result-value" id="alg-expand-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Evaluate Expression</div>
+        <div class="field"><label>Expression</label><input type="text" id="alg-eval-expr" placeholder="e.g. 2*x^2 + 3*x - 5"></div>
+        <div class="field"><label>Variable Values (JSON)</label><input type="text" id="alg-eval-vars" placeholder='{"x": 3, "y": 2}'></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="algebraOp('evaluate')">Evaluate</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillAlgExample('evaluate')">Example</button>
+        </div>
+        <div class="result-box" id="alg-eval-result">
+          <div class="result-label">Result</div>
+          <div class="result-value" id="alg-eval-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Rationalize / Collect</div>
+        <div class="field"><label>Expression</label><input type="text" id="alg-collect-expr" placeholder="e.g. x^2 + 5*x + 6"></div>
+        <div class="field">
+          <label>Variable to collect</label>
+          <input type="text" id="alg-collect-var" placeholder="x">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="algebraOp('collect')">Collect Terms</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillAlgExample('collect')">Example</button>
+        </div>
+        <div class="result-box" id="alg-collect-result">
+          <div class="result-label">Collected</div>
+          <div class="result-value" id="alg-collect-val"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE: CALCULUS ══ -->
+  <section class="module" id="mod-calculus">
+    <div class="module-header">
+      <h2 class="module-title">Calculus <span>Tools</span></h2>
+      <p class="module-desc">Differentiate, integrate (symbolic & numeric), compute limits, and expand functions into Taylor/Maclaurin series.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Differentiation</div>
+        <div class="field"><label>f(x)</label><input type="text" id="calc-diff-expr" placeholder="e.g. x^3 * sin(x)"></div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label>Variable</label><input type="text" id="calc-diff-var" value="x" placeholder="x"></div>
+          <div class="field"><label>Order (n)</label><input type="number" id="calc-diff-order" value="1" min="1" max="10" placeholder="1"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcOp('diff')">Differentiate</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillCalcExample('diff')">Example</button>
+        </div>
+        <div class="result-box teal" id="calc-diff-result">
+          <div class="result-label">Derivative</div>
+          <div class="result-value" id="calc-diff-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Integration</div>
+        <div class="field"><label>f(x)</label><input type="text" id="calc-int-expr" placeholder="e.g. x^2 * e^x"></div>
+        <div class="field"><label>Variable</label><input type="text" id="calc-int-var" value="x" placeholder="x"></div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label>Lower bound (optional)</label><input type="text" id="calc-int-lo" placeholder="e.g. 0"></div>
+          <div class="field"><label>Upper bound (optional)</label><input type="text" id="calc-int-hi" placeholder="e.g. 1"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcOp('integrate')">Integrate</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillCalcExample('integrate')">Example</button>
+        </div>
+        <div class="result-box teal" id="calc-int-result">
+          <div class="result-label">Integral</div>
+          <div class="result-value" id="calc-int-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Limit</div>
+        <div class="field"><label>f(x)</label><input type="text" id="calc-lim-expr" placeholder="e.g. sin(x) / x"></div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label>Variable</label><input type="text" id="calc-lim-var" value="x" placeholder="x"></div>
+          <div class="field"><label>Approaches</label><input type="text" id="calc-lim-point" placeholder="e.g. 0, Infinity"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcOp('limit')">Compute Limit</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillCalcExample('limit')">Example</button>
+        </div>
+        <div class="result-box teal" id="calc-lim-result">
+          <div class="result-label">Limit</div>
+          <div class="result-value" id="calc-lim-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Taylor / Maclaurin Series</div>
+        <div class="field"><label>f(x)</label><input type="text" id="calc-series-expr" placeholder="e.g. sin(x) or e^x"></div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label>Variable</label><input type="text" id="calc-series-var" value="x" placeholder="x"></div>
+          <div class="field"><label>Expansion point</label><input type="text" id="calc-series-point" value="0" placeholder="0"></div>
+        </div>
+        <div class="field"><label>Terms</label><input type="number" id="calc-series-terms" value="5" min="2" max="12" placeholder="5"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcOp('series')">Expand Series</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillCalcExample('series')">Example</button>
+        </div>
+        <div class="result-box teal" id="calc-series-result">
+          <div class="result-label">Series Expansion</div>
+          <div class="result-value" id="calc-series-val"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE: MATRIX ══ -->
+  <section class="module" id="mod-matrix">
+    <div class="module-header">
+      <h2 class="module-title">Matrix <span>Operations</span></h2>
+      <p class="module-desc">Dynamic matrix input by order. Compute determinant, inverse, transpose, eigenvalues, rank, trace, and perform matrix arithmetic.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Matrix A</div>
+      <div class="grid-2" style="gap:10px;margin-bottom:16px;">
+        <div class="field" style="margin:0">
+          <label>Rows</label>
+          <input type="number" id="mat-rows" value="3" min="1" max="8" onchange="buildMatrix('A')">
+        </div>
+        <div class="field" style="margin:0">
+          <label>Columns</label>
+          <input type="number" id="mat-cols" value="3" min="1" max="8" onchange="buildMatrix('A')">
+        </div>
+      </div>
+      <div class="matrix-wrap"><div class="matrix-grid" id="matrixA-grid"></div></div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-ghost btn-sm" onclick="fillIdentity()">Identity</button>
+        <button class="btn btn-ghost btn-sm" onclick="fillRandom()">Random</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearMatrix()">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Operations on Matrix A</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="matrixOp('det')">Determinant</button>
+        <button class="btn btn-teal" onclick="matrixOp('inv')">Inverse</button>
+        <button class="btn btn-teal" onclick="matrixOp('transpose')">Transpose</button>
+        <button class="btn btn-ghost" onclick="matrixOp('trace')">Trace</button>
+        <button class="btn btn-ghost" onclick="matrixOp('rank')">Rank</button>
+        <button class="btn btn-ghost" onclick="matrixOp('norm')">Norm</button>
+        <button class="btn btn-ghost" onclick="matrixOp('eigenvalues')">Eigenvalues</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Matrix B (for A + B, A × B)</div>
+      <div class="matrix-wrap"><div class="matrix-grid" id="matrixB-grid"></div></div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-primary" onclick="matrixOp('add')">A + B</button>
+        <button class="btn btn-primary" onclick="matrixOp('multiply')">A × B</button>
+        <button class="btn btn-primary" onclick="matrixOp('subtract')">A − B</button>
+      </div>
+    </div>
+
+    <div class="result-box teal" id="mat-result">
+      <div class="result-label">Matrix Result</div>
+      <div class="result-value" id="mat-result-val"></div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE: NUMERIC ══ -->
+  <section class="module" id="mod-numeric">
+    <div class="module-header">
+      <h2 class="module-title">Numeric <span>Computations</span></h2>
+      <p class="module-desc">High-precision arithmetic, number theory, combinatorics, statistics, and unit-aware calculations with proper floating-point handling.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">General Expression Evaluator</div>
+        <div class="field"><label>Expression</label><textarea id="num-expr" rows="3" placeholder="e.g. sqrt(2)^10 + log(1000, 10) * pi&#10;or: factorial(12) / (factorial(4) * factorial(8))&#10;or: 1.23e-8 * 4.56e12"></textarea></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="numericEval()">Evaluate</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillNumExample()">Example</button>
+        </div>
+        <div class="result-box" id="num-result">
+          <div class="result-label">Numeric Result</div>
+          <div class="result-value" id="num-result-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Number Theory</div>
+        <div class="field"><label>Integer n</label><input type="number" id="num-nt-n" placeholder="e.g. 360" value="360"></div>
+        <div class="btn-row" style="flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="numTheory('factor')">Prime Factors</button>
+          <button class="btn btn-ghost btn-sm" onclick="numTheory('gcd')">GCD (two nums)</button>
+          <button class="btn btn-ghost btn-sm" onclick="numTheory('lcm')">LCM (two nums)</button>
+          <button class="btn btn-ghost btn-sm" onclick="numTheory('isprime')">Is Prime?</button>
+          <button class="btn btn-ghost btn-sm" onclick="numTheory('totient')">Euler Totient</button>
+        </div>
+        <div class="field" style="margin-top:12px"><label>Second number (for GCD/LCM)</label><input type="number" id="num-nt-m" placeholder="e.g. 252" value="252"></div>
+        <div class="result-box" id="num-nt-result">
+          <div class="result-label">Number Theory Result</div>
+          <div class="result-value" id="num-nt-result-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Statistics</div>
+        <div class="field"><label>Dataset (comma-separated)</label><input type="text" id="num-stat-data" placeholder="e.g. 4, 7, 13, 2, 8, 9, 1, 15"></div>
+        <div class="btn-row" style="flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="statsOp('summary')">Full Summary</button>
+          <button class="btn btn-ghost btn-sm" onclick="statsOp('mean')">Mean</button>
+          <button class="btn btn-ghost btn-sm" onclick="statsOp('median')">Median</button>
+          <button class="btn btn-ghost btn-sm" onclick="statsOp('std')">Std Dev</button>
+          <button class="btn btn-ghost btn-sm" onclick="statsOp('var')">Variance</button>
+        </div>
+        <div class="result-box" id="num-stat-result">
+          <div class="result-label">Statistics</div>
+          <div class="result-value" id="num-stat-result-val"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Combinatorics &amp; Special Functions</div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label>n</label><input type="number" id="comb-n" value="10" min="0"></div>
+          <div class="field"><label>r (for P/C)</label><input type="number" id="comb-r" value="3" min="0"></div>
+        </div>
+        <div class="btn-row" style="flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="combOp('nPr')">nPr</button>
+          <button class="btn btn-ghost btn-sm" onclick="combOp('nCr')">nCr</button>
+          <button class="btn btn-ghost btn-sm" onclick="combOp('fact')">n!</button>
+          <button class="btn btn-ghost btn-sm" onclick="combOp('fib')">Fibonacci(n)</button>
+          <button class="btn btn-ghost btn-sm" onclick="combOp('catalan')">Catalan(n)</button>
+        </div>
+        <div class="result-box" id="comb-result">
+          <div class="result-label">Result</div>
+          <div class="result-value" id="comb-result-val"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE: HISTORY ══ -->
+  <section class="module" id="mod-history">
+    <div class="module-header">
+      <h2 class="module-title">Computation <span>History</span></h2>
+      <p class="module-desc">All computations from this session are logged here. Export the full session report as a branded PDF.</p>
+    </div>
+
+    <div class="stat-row" id="historyStats">
+      <div class="stat"><div class="stat-val" id="stat-total">0</div><div class="stat-label">Total Computations</div></div>
+      <div class="stat"><div class="stat-val" id="stat-success">0</div><div class="stat-label">Successful</div></div>
+      <div class="stat"><div class="stat-val" id="stat-errors">0</div><div class="stat-label">Errors</div></div>
+      <div class="stat"><div class="stat-val" id="stat-modules">0</div><div class="stat-label">Modules Used</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Session Log</div>
+      <div class="btn-row" style="margin-bottom:16px">
+        <button class="btn btn-primary" onclick="exportFullPDF()">⬇ Export Full Session PDF</button>
+        <button class="btn btn-danger" onclick="clearHistory()">✕ Clear History</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div style="color:var(--muted);font-size:13px;text-align:center;padding:24px;">No computations yet. Start solving!</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════ EXPORT BAR ════════════ -->
+<div class="export-bar no-print">
+  <span class="export-label">Export current results</span>
+  <button class="btn btn-primary btn-sm" onclick="exportCurrentPDF()">⬇ PDF</button>
+</div>
+
+<!-- ════════════ HIDDEN PDF CONTENT ════════════ -->
+<div id="pdf-content"></div>
+
+</body>
+</html>
